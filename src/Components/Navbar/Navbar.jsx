@@ -1,0 +1,104 @@
+import React from "react";
+import style from "./Navbar.module.css";
+import { Link, useNavigate } from "react-router-dom";
+import {
+  Navbar as NavbarUi,
+  NavbarBrand,
+  NavbarContent,
+  NavbarItem,
+  DropdownItem,
+  DropdownTrigger,
+  Dropdown,
+  DropdownMenu,
+  Avatar,
+  Input,
+  Badge,
+} from "@heroui/react";
+import { useContext } from "react";
+import { UserContext } from "../../context/UserContext";
+import logo from "../../assets/logo.jpeg";
+import { IoIosSearch } from "react-icons/io";
+import { FaBell } from "react-icons/fa";
+import { FaMessage } from "react-icons/fa6";
+export default function Navbar() {
+  let { userToken, setUserToken } = useContext(UserContext);
+  let navigate = useNavigate();
+  function signOut() {
+    localStorage.removeItem("usertoken");
+    navigate("/login");
+    setUserToken(null);
+  }
+  return (
+    <div>
+      <NavbarUi className="shadow-md py-2 ">
+        <NavbarBrand>
+          <img src={logo} alt="logo" className="w-15 h-15 rounded-full " />
+          <p className="font-bold text-inherit">Social App</p>
+        </NavbarBrand>
+      <NavbarBrand>
+            <Input
+          classNames={{
+            base: "max-w-full  h-10",
+            mainWrapper: "h-full",
+            input: "text-small",
+            inputWrapper:
+              "h-full font-normal text-default-500 bg-default-400/20 dark:bg-default-500/20",
+          }}
+          placeholder="Type to search..."
+          size="sm"
+          startContent={<IoIosSearch className="text-xl" />}
+          type="search"
+          radius="full"
+        />
+      </NavbarBrand>
+        <NavbarContent as="div" justify="end">
+                 <NavbarBrand className="rounded-full bg-gray-100 p-2 grow-0 text-2xl">
+                   <Badge color="danger" content="5">
+              <FaBell />
+              </Badge>
+            </NavbarBrand>
+              <NavbarBrand className="rounded-full bg-gray-100 p-2 grow-0 text-2xl">
+                   <Badge color="danger" content="5">
+             <FaMessage />
+              </Badge>
+            </NavbarBrand>
+          {userToken != null ? (
+          
+            <Dropdown placement="bottom-end">
+              <DropdownTrigger>
+                <Avatar
+                  isBordered
+                  as="button"
+                  className="transition-transform cursor-pointer"
+                  color="secondary"
+                  name="Jason Hughes"
+                  size="sm"
+                  src="https://i.pravatar.cc/150?u=a042581f4e29026704d"
+                />
+              </DropdownTrigger>
+              <DropdownMenu aria-label="Profile Actions" variant="flat">
+                <DropdownItem key="profile" className="h-14 gap-2">
+                  <p className="font-semibold">Signed in as</p>
+                  <p className="font-semibold">zoey@example.com</p>
+                </DropdownItem>
+                <DropdownItem key="profile">Profile </DropdownItem>
+                <DropdownItem key="signout" onClick={signOut} color="danger" >
+                  SignOut{" "}
+                </DropdownItem>
+              </DropdownMenu>
+            </Dropdown>
+          ) : (
+            <ul className="flex gap-4">
+              <NavbarItem as={Link} to="/login">
+                Login
+              </NavbarItem>
+              <NavbarItem as={Link} to="/register">
+                Register
+              </NavbarItem>
+            </ul>
+          )}
+        </NavbarContent>
+      </NavbarUi>
+    </div>
+  );
+}
