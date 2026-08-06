@@ -1,6 +1,6 @@
 import React from "react";
 import style from "./Navbar.module.css";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Links, useNavigate } from "react-router-dom";
 import {
   Navbar as NavbarUi,
   NavbarBrand,
@@ -34,7 +34,7 @@ export default function Navbar() {
       <NavbarUi className="shadow-md py-2  ">
         <NavbarBrand>
           <img src={logo} alt="logo" className="w-15 h-15 rounded-full " />
-          <p className="font-bold text-inherit">Social App</p>
+          <p className="font-bold text-inherit"><Link to="/">Social App</Link></p>
         </NavbarBrand>
       <NavbarBrand>
             <Input

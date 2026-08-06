@@ -1,7 +1,10 @@
-import React from "react";
+import { Button, Input } from "@heroui/react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
 export default function PostCard({ post }) {
+
+  let[commentContent,setCommentContent]=useState("")
   return (
     <div>
       <div className="bg-white w-full rounded-md shadow-md h-auto py-3 px-3 my-5">
@@ -15,7 +18,7 @@ export default function PostCard({ post }) {
             <div>
               <h3 className="text-md font-semibold ">{post.user.name}</h3>
               <p className="text-xs text-gray-500">
-                {post.createdAt.split(".", 1).join().replace("T", " ")}
+                {new Date(post.createdAt).toLocaleString("en-us",{dateStyle:"full",timeStyle:"short"})}
               </p>
             </div>
           </div>
@@ -80,6 +83,11 @@ export default function PostCard({ post }) {
             </p>
           </div>
         </div>
+        <form className="flex px-1.5 my-3 gap-x-1.5 items-center">
+          <Input placeholder="Write your comment..." type="text" />
+            <Button color="primary" disabled={commentContent<2}>Button</Button>
+        </form>
+
         <div className="grid grid-cols-3 w-full border-t pt-4 border-divider  px-5 my-3">
           <button className="flex flex-row justify-center items-center w-full space-x-3">
             <svg
@@ -134,17 +142,6 @@ export default function PostCard({ post }) {
             <span className="font-semibold text-lg text-gray-600">Share</span>
           </button>
         </div>
-         {/* <div className="bg-gray-100 p-2 rounded-full">
-          <div className="flex items-center">
-            <img
-              className=" rounded-full w-10 h-10 mr-3 "
-              src={post.user.photo}
-              alt={post.user.name}
-            />
-            <h3 className="text-md font-semibold ">{post.user.name}</h3>
-          </div>
-          <p></p>
-       </div>   //div forcomment */}
       </div>
     </div>
   );
