@@ -20,6 +20,7 @@ import logo from "../../assets/logo.jpeg";
 import { IoIosSearch } from "react-icons/io";
 import { FaBell } from "react-icons/fa";
 import { FaMessage } from "react-icons/fa6";
+import userImg from "../../assets/woman.png";
 export default function Navbar() {
   let { userToken, setUserToken } = useContext(UserContext);
   let navigate = useNavigate();
@@ -30,7 +31,7 @@ export default function Navbar() {
   }
   return (
     <div>
-      <NavbarUi className="shadow-md py-2 ">
+      <NavbarUi className="shadow-md py-2  ">
         <NavbarBrand>
           <img src={logo} alt="logo" className="w-15 h-15 rounded-full " />
           <p className="font-bold text-inherit">Social App</p>
@@ -70,10 +71,10 @@ export default function Navbar() {
                   isBordered
                   as="button"
                   className="transition-transform cursor-pointer"
-                  color="secondary"
+                  color="primary"
                   name="Jason Hughes"
                   size="sm"
-                  src="https://i.pravatar.cc/150?u=a042581f4e29026704d"
+                  src={userImg}
                 />
               </DropdownTrigger>
               <DropdownMenu aria-label="Profile Actions" variant="flat">

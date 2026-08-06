@@ -11,6 +11,7 @@ import { HeroUIProvider } from "@heroui/react";
 import { UserContextProvider } from "./context/UserContext";
 import ProtectedRoute from "./Components/ProtectedRoute/ProtectedRoute";
 import AuthLayout from "./Components/Layout/AuthLayout";
+import PostDetails from "./pages/postDetails";
 
 function App() {
   let routes = createBrowserRouter([
@@ -32,6 +33,11 @@ function App() {
             <ProtectedRoute>
               <Profile />
             </ProtectedRoute>
+          ),
+        },{
+          path: "postDetails/:id",
+          element: (  
+              <PostDetails/>
           ),
         },
         { path: "*", element: <NotFound /> },
