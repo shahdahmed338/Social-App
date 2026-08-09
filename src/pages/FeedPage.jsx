@@ -12,7 +12,6 @@ export default function FeedPage() {
         token:localStorage.getItem("usertoken")
       }
     }).then((res)=>{
-      console.log(res.data.data,posts)
       setPosts(res.data.data.posts)
     }).catch((err)=>{
       console.log(err)
@@ -41,7 +40,7 @@ export default function FeedPage() {
             </div>
           </div>
           {posts.length===0 ? <LoadingCard />:posts.map((post)=>
-            <PostCard key={post.id} post={post} />
+            <PostCard callBack={getAllPosts} key={post.id} post={post} />
             )}
           
             </div>

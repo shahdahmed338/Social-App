@@ -1,10 +1,22 @@
 import { Button, Input } from "@heroui/react";
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { createCommentApi } from "../Services/CommentService";
+import { RiSendPlaneFill } from "react-icons/ri";
 
-export default function PostCard({ post }) {
+export default function PostCard({ post,callBack }) {
+  let [commentContent, setCommentContent] = useState("");
+  let [loading,setLoading]=useState(false)  
+  async function createComment(e) {
+    setLoading(true)
+    e.preventDefault();
+    const response = await createCommentApi(commentContent, post.id);
+    if(response.message){
+       await callBack()
+    }
+  setLoading(false)
+  }
 
-  let[commentContent,setCommentContent]=useState("")
   return (
     <div>
       <div className="bg-white w-full rounded-md shadow-md h-auto py-3 px-3 my-5">
@@ -18,7 +30,10 @@ export default function PostCard({ post }) {
             <div>
               <h3 className="text-md font-semibold ">{post.user.name}</h3>
               <p className="text-xs text-gray-500">
-                {new Date(post.createdAt).toLocaleString("en-us",{dateStyle:"full",timeStyle:"short"})}
+                {new Date(post.createdAt).toLocaleString("en-us", {
+                  dateStyle: "full",
+                  timeStyle: "short",
+                })}
               </p>
             </div>
           </div>
@@ -79,13 +94,30 @@ export default function PostCard({ post }) {
               {post.likesCount == 0 ? "8" : post.likesCount}
             </p>
             <p className="ml-3 text-gray-500">
-             <Link to={`/postDetails/${post.id}`}> {post.commentsCount == 0 ? "29" : post.commentsCount} comment</Link>
+              <Link to={`/postDetails/${post.id}`}>
+                {post.commentsCount} comment
+              </Link>
             </p>
           </div>
         </div>
-        <form className="flex px-1.5 my-3 gap-x-1.5 items-center">
-          <Input placeholder="Write your comment..." type="text" />
-            <Button color="primary" disabled={commentContent<2}>Button</Button>
+        <form
+          onSubmit={createComment}
+          className="flex px-1.5 my-3 gap-x-1.5 items-center"
+        >
+          <Input
+            value={commentContent}
+            onChange={(e) => setCommentContent(e.target.value)}
+            placeholder="Write your comment..."
+            type="text"
+          />
+          <Button
+            type="submit"
+            color="primary"
+            disabled={commentContent.length < 2}
+            isLoading={loading}
+          >
+            <RiSendPlaneFill className="text-2xl" />
+          </Button>
         </form>
 
         <div className="grid grid-cols-3 w-full border-t pt-4 border-divider  px-5 my-3">

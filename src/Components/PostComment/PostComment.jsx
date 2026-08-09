@@ -19,7 +19,7 @@ export default function PostComment() {
   return (
     <div>
     {comments.map((comment)=>(
-         <div className="flex items-center my-3  ">
+         <div key={comment._id} className="flex items-center my-3  ">
               <img
             className=" rounded-full w-10 h-10 mr-3 "
             src={comment.commentCreator.photo}
