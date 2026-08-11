@@ -13,6 +13,7 @@ export default function PostCard({ post,callBack }) {
     const response = await createCommentApi(commentContent, post.id);
     if(response.message){
        await callBack()
+       setCommentContent('')
     }
   setLoading(false)
   }
