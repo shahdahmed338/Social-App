@@ -78,13 +78,13 @@ export default function Navbar() {
                 />
               </DropdownTrigger>
               <DropdownMenu aria-label="Profile Actions" variant="flat">
-                <DropdownItem key="profile" className="h-14 gap-2">
+                <DropdownItem key="signin" className="h-14 gap-2">
                   <p className="font-semibold">Signed in as</p>
                   <p className="font-semibold">zoey@example.com</p>
                 </DropdownItem>
-                <DropdownItem key="profile">Profile </DropdownItem>
+                <DropdownItem onClick={() => navigate("/profile")} key="profile">Profile </DropdownItem>
                 <DropdownItem key="signout" onClick={signOut} color="danger" >
-                  SignOut{" "}
+                  SignOut
                 </DropdownItem>
               </DropdownMenu>
             </Dropdown>

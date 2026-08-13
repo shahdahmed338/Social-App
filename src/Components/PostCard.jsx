@@ -56,7 +56,7 @@ export default function PostCard({ post,callBack }) {
           </svg>
         </div>
         <p>{post.body}</p>
-        <img className="my-2 w-full object-cover " src={post.image} alt="" />
+        {post.image && <img className="my-2 w-full object-cover h-75 " src={post.image} alt="" />}
         <div className="w-full h-8 flex items-center px-3 my-3">
           <div className="bg-blue-500 z-10 w-5 h-5 rounded-full flex items-center justify-center ">
             <svg

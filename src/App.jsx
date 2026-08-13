@@ -5,13 +5,13 @@ import Layout from "./components/Layout/Layout";
 import Home from "./components/Home/Home";
 import Login from "./components/Login/Login";
 import Register from "./components/Register/Register";
-import Profile from "./components/Profile/Profile";
 import NotFound from "./components/NotFound/NotFound";
 import { HeroUIProvider } from "@heroui/react";
 import { UserContextProvider } from "./context/UserContext";
 import ProtectedRoute from "./Components/ProtectedRoute/ProtectedRoute";
 import AuthLayout from "./Components/Layout/AuthLayout";
 import PostDetails from "./pages/postDetails";
+import Profile from "./Components/Profile/Profile";
 
 function App() {
   let routes = createBrowserRouter([
@@ -31,7 +31,7 @@ function App() {
           path: "profile",
           element: (
             <ProtectedRoute>
-              <Profile />
+             <Profile/>
             </ProtectedRoute>
           ),
         },{
