@@ -1,21 +1,24 @@
-import { Button, Input } from "@heroui/react";
-import React, { useState } from "react";
+import { Button, Dropdown, DropdownItem, DropdownMenu, DropdownTrigger, Input } from "@heroui/react";
+import React, { useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import { createCommentApi } from "../Services/CommentService";
 import { RiSendPlaneFill } from "react-icons/ri";
+import { userDataContext } from "../context/UserDataContext";
 
-export default function PostCard({ post,callBack }) {
+export default function PostCard({ post, callBack }) {
   let [commentContent, setCommentContent] = useState("");
-  let [loading,setLoading]=useState(false)  
+  let [loading, setLoading] = useState(false);
+  let { userData, setuserData } = useContext(userDataContext);
+
   async function createComment(e) {
-    setLoading(true)
+    setLoading(true);
     e.preventDefault();
     const response = await createCommentApi(commentContent, post.id);
-    if(response.message){
-       await callBack()
-       setCommentContent('')
+    if (response.message) {
+      await callBack();
+      setCommentContent("");
     }
-  setLoading(false)
+    setLoading(false);
   }
 
   return (
@@ -38,25 +41,46 @@ export default function PostCard({ post,callBack }) {
               </p>
             </div>
           </div>
-          <svg
-            className="w-16"
-            xmlns="http://www.w3.org/2000/svg"
-            width={27}
-            height={27}
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#b0b0b0"
-            strokeWidth={2}
-            strokeLinecap="square"
-            strokeLinejoin="round"
-          >
-            <circle cx={12} cy={12} r={1} />
-            <circle cx={19} cy={12} r={1} />
-            <circle cx={5} cy={12} r={1} />
-          </svg>
+          {/* 555 */}
+          {userData._id == post.user._id ? (
+            <Dropdown placement="bottom-end">
+              <DropdownTrigger>
+                <svg
+                  className="w-16 cursor-pointer"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width={27}
+                  height={27}
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#b0b0b0"
+                  strokeWidth={2}
+                  strokeLinecap="square"
+                  strokeLinejoin="round"
+                >
+                  <circle cx={12} cy={12} r={1} />
+                  <circle cx={19} cy={12} r={1} />
+                  <circle cx={5} cy={12} r={1} />
+                </svg>
+              </DropdownTrigger>
+              <DropdownMenu aria-label="Profile Actions" variant="flat">
+                <DropdownItem key="edit">Edit </DropdownItem>
+                <DropdownItem key="delete" color="danger">
+                  Delete
+                </DropdownItem>
+              </DropdownMenu>
+            </Dropdown>
+          ) : (
+            " "
+          )}
         </div>
         <p>{post.body}</p>
-        {post.image && <img className="my-2 w-full object-cover h-75 " src={post.image} alt="" />}
+        {post.image && (
+          <img
+            className="my-2 w-full object-cover h-75 "
+            src={post.image}
+            alt=""
+          />
+        )}
         <div className="w-full h-8 flex items-center px-3 my-3">
           <div className="bg-blue-500 z-10 w-5 h-5 rounded-full flex items-center justify-center ">
             <svg
