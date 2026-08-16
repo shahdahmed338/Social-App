@@ -21,8 +21,10 @@ import { IoIosSearch } from "react-icons/io";
 import { FaBell } from "react-icons/fa";
 import { FaMessage } from "react-icons/fa6";
 import userImg from "../../assets/woman.png";
+import { userDataContext } from "../../context/UserDataContext";
 export default function Navbar() {
   let { userToken, setUserToken } = useContext(UserContext);
+  let {userData, setuserData}=useContext(userDataContext);
   let navigate = useNavigate();
   function signOut() {
     localStorage.removeItem("usertoken");
@@ -74,13 +76,13 @@ export default function Navbar() {
                   color="primary"
                   name="Jason Hughes"
                   size="sm"
-                  src={userImg}
+                  src={userData.photo}
                 />
               </DropdownTrigger>
               <DropdownMenu aria-label="Profile Actions" variant="flat">
                 <DropdownItem key="signin" className="h-14 gap-2">
                   <p className="font-semibold">Signed in as</p>
-                  <p className="font-semibold">zoey@example.com</p>
+                  <p className="font-semibold">{userData.email}</p>
                 </DropdownItem>
                 <DropdownItem onClick={() => navigate("/profile")} key="profile">Profile </DropdownItem>
                 <DropdownItem key="signout" onClick={signOut} color="danger" >

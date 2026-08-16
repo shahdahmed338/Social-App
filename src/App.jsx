@@ -12,6 +12,7 @@ import ProtectedRoute from "./Components/ProtectedRoute/ProtectedRoute";
 import AuthLayout from "./Components/Layout/AuthLayout";
 import PostDetails from "./pages/postDetails";
 import Profile from "./Components/Profile/Profile";
+import { UserDataContextprovider } from "./context/UserDataContext";
 
 function App() {
   let routes = createBrowserRouter([
@@ -55,9 +56,11 @@ function App() {
   return (
     <>
       <UserContextProvider>
+       <UserDataContextprovider>
         <HeroUIProvider>
           <RouterProvider router={routes} />
         </HeroUIProvider>
+       </UserDataContextprovider>
       </UserContextProvider>
     </>
   );

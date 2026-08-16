@@ -1,4 +1,4 @@
-// import React from "react";
+
 import {
   FaUser,
   FaEnvelope,
@@ -10,11 +10,30 @@ import {
 } from "react-icons/fa";
 import userimg from "../../assets/woman.png";
 import { Input } from "@heroui/react";
-import { useState } from "react";
+import { useContext, useRef, useState } from "react";
 import { MdOutlineMail } from "react-icons/md";
+import { userDataContext } from "../../context/UserDataContext";
+import { IoCamera } from "react-icons/io5";
+import { uploadPhotoApi } from "../../Services/UserDataService";
 export default function Profile() {
   const [showPassword, setShowPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
+  const { userData, setuserData } = useContext(userDataContext);
+  const fileInputRef = useRef();
+  const [selectedImg, setselectedImg] = useState("")
+ async function handelSelectedImg(e){
+    const file=e.target.files[0];
+   if (!file) return;
+      setselectedImg(file)
+      const formData = new FormData();
+
+  formData.append("photo", file);
+
+  const response = await uploadPhotoApi(formData);
+
+  console.log("Upload response:", response);
+    
+  }
   return (
     <div className="min-h-screen bg-slate-50 px-4 py-5 sm:px-6 lg:px-10">
       {/* ================= Profile Header ================= */}
@@ -26,29 +45,38 @@ export default function Profile() {
         <div className="relative px-6 pb-6 sm:px-8">
           {/* Profile Image */}
           <div className="-mt-10 flex items-end sm:-mt-12">
-            <div className="h-28 w-28 overflow-hidden rounded-full border-[5px] border-white bg-blue-600 shadow-md sm:h-32 sm:w-32">
+            <div className=" relative h-28 w-28 overflow-hidden rounded-full border-[5px] border-white bg-blue-600 shadow-md sm:h-32 sm:w-32">
               <img
-                src={userimg}
+                src={userData.photo}
                 alt="Profile"
                 className="h-full w-full object-cover"
               />
             </div>
+            <IoCamera  onClick={() => fileInputRef.current.click()} className=" absolute left-30 top-25 cursor-pointer text-4xl text-blue-600" />
+            <input
+              ref={fileInputRef}
+              type="file"
+              className="hidden"
+              onChange={handelSelectedImg}
+            />
           </div>
 
           {/* Name + Email + Gender */}
           <div className="ml-36 -mt-12 flex min-h-20 flex-col justify-center sm:ml-40">
-            <h1 className="text-2xl font-bold text-slate-800">John Doe</h1>
+            <h1 className="text-2xl font-bold text-slate-800">
+              {userData.name}
+            </h1>
 
             <div className="mt-1 flex items-center gap-2 text-gray-500">
               <MdOutlineMail className="text-blue-500 text-2xl" />
-              <span>john.doe@example.com</span>
+              <span>{userData.email}</span>
             </div>
           </div>
 
           {/* Gender */}
           <div className="absolute right-6 bottom-8 flex items-center gap-1 rounded-full bg-blue-100 px-3 py-1 text-sm text-blue-700 sm:right-8">
             <FaUser className="text-xs" />
-            <span>Male</span>
+            <span>{userData.gender}</span>
           </div>
         </div>
       </div>
@@ -87,7 +115,7 @@ export default function Profile() {
                   Full Name
                 </p>
 
-                <p className="font-semibold text-slate-800">John Doe</p>
+                <p className="font-semibold text-slate-800">{userData.name}</p>
               </div>
             </div>
 
@@ -102,9 +130,7 @@ export default function Profile() {
                   Email Address
                 </p>
 
-                <p className="font-semibold text-slate-800">
-                  john.doe@example.com
-                </p>
+                <p className="font-semibold text-slate-800">{userData.email}</p>
               </div>
             </div>
 
@@ -119,7 +145,9 @@ export default function Profile() {
                   Date of Birth
                 </p>
 
-                <p className="font-semibold text-slate-800">January 15, 1990</p>
+                <p className="font-semibold text-slate-800">
+                  {userData.dateOfBirth}
+                </p>
               </div>
             </div>
 
@@ -134,7 +162,9 @@ export default function Profile() {
                   Gender
                 </p>
 
-                <p className="font-semibold text-slate-800">Male</p>
+                <p className="font-semibold text-slate-800">
+                  {userData.gender}
+                </p>
               </div>
             </div>
           </div>
