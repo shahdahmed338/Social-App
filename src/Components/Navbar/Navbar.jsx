@@ -22,6 +22,8 @@ import { FaBell } from "react-icons/fa";
 import { FaMessage } from "react-icons/fa6";
 import userImg from "../../assets/woman.png";
 import { userDataContext } from "../../context/UserDataContext";
+import { useQuery } from "@tanstack/react-query";
+import axios from "axios";
 export default function Navbar() {
   let { userToken, setUserToken } = useContext(UserContext);
   let {userData, setuserData}=useContext(userDataContext);
@@ -31,6 +33,23 @@ export default function Navbar() {
     navigate("/login");
     setUserToken(null);
   }
+  async function getNotifications() {
+    return await axios.get("https://route-posts.routemisr.com/notifications/unread-count",{
+         headers: {
+          token: localStorage.getItem("usertoken"),
+        }
+    })
+  }
+  
+let {data,error}= useQuery(
+  {
+    queryKey:["notification"],
+    queryFn:getNotifications
+  }
+)
+ console.log( data?.data.data);
+
+  
   return (
     <div>
       <NavbarUi className="shadow-md py-2  ">
@@ -56,7 +75,7 @@ export default function Navbar() {
       </NavbarBrand>
         <NavbarContent as="div" justify="end">
                  <NavbarBrand className="rounded-full bg-gray-100 p-2 grow-0 text-2xl">
-                   <Badge color="danger" content="5">
+                   <Badge color="danger" content={ data?.data.data.unreadCount}>
               <FaBell />
               </Badge>
             </NavbarBrand>

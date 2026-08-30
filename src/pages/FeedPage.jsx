@@ -14,9 +14,6 @@ export default function FeedPage() {
         headers: {
           token: localStorage.getItem("usertoken"),
         },
-        params:{
-          limit:5,
-        }
       })
       .then((res) => {
         setPosts(res.data.data.posts);
