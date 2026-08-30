@@ -15,12 +15,15 @@ import { RiSendPlaneFill } from "react-icons/ri";
 import { userDataContext } from "../context/UserDataContext";
 import img from "../assets/woman.png";
 import CreatPostModal from "./CreatPostModal/CreatPostModal";
+import { likePostsApi } from "../Services/postService";
 
 export default function PostCard({ post, callBack, posts }) {
   let [commentContent, setCommentContent] = useState("");
   let [loading, setLoading] = useState(false);
   let { userData, setuserData } = useContext(userDataContext);
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
+  const [ likesCount, setlikesCount] = useState(post. likesCount)
+  const [liked, setLiked] = useState({});
   async function createComment(e) {
     setLoading(true);
     e.preventDefault();
@@ -31,7 +34,17 @@ export default function PostCard({ post, callBack, posts }) {
     }
     setLoading(false);
   }
-
+  async function likePost(postId){
+    const response= await likePostsApi(postId);
+  if( response.message=="success"){
+        setLiked((prev) => ({
+      ...prev,
+      [postId]: true,
+    }));
+    setlikesCount(((prev) => prev + 1))
+  }
+    
+  }
   return (
     <div>
       <div className="bg-white w-full rounded-md shadow-md h-auto py-3 px-3 my-5">
@@ -127,7 +140,7 @@ export default function PostCard({ post, callBack, posts }) {
           </div>
           <div className="w-full flex justify-between">
             <p className="ml-3 text-gray-500">
-              {post.likesCount == 0 ? "8" : post.likesCount}
+              { likesCount}
             </p>
             <p className="ml-3 text-gray-500">
               <Link to={`/postDetails/${post.id}`}>
@@ -157,14 +170,15 @@ export default function PostCard({ post, callBack, posts }) {
         </form>
 
         <div className="grid grid-cols-3 w-full border-t pt-4 border-divider  px-5 my-3">
-          <button className="flex flex-row justify-center items-center w-full space-x-3">
+          {/* hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh */}
+          <button onClick={()=>{likePost(post._id)}}className={`${liked[post._id] ? "text-blue-500" : "text-gray-600"} cursor-pointer flex flex-row justify-center items-center w-full space-x-3`}>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width={27}
               height={27}
               viewBox="0 0 24 24"
-              fill="none"
-              stroke="#838383"
+              fill={liked[post._id] ? "currentColor" : "none"}
+              stroke="currentColor"
               strokeWidth={2}
               strokeLinecap="square"
               strokeLinejoin="round"
@@ -188,7 +202,6 @@ export default function PostCard({ post, callBack, posts }) {
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
             </svg>
             <span className="font-semibold text-lg text-gray-600">
-              {" "}
               <Link to={`/postDetails/${post.id}`}>Comment </Link>
             </span>
           </button>
