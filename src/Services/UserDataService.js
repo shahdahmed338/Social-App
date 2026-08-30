@@ -34,3 +34,14 @@ export async function uploadPhotoApi(formData) {
     return null;
   }
 }
+
+export async function userPostsApi(userId) {
+  return await axios.get(
+      `https://route-posts.routemisr.com/users/${userId}/posts`,
+      {
+        headers: {
+          token: localStorage.getItem("usertoken"),
+        },
+      },
+    ); 
+}

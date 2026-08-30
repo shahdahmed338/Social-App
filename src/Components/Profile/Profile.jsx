@@ -15,6 +15,7 @@ import { MdOutlineMail } from "react-icons/md";
 import { userDataContext } from "../../context/UserDataContext";
 import { IoCamera } from "react-icons/io5";
 import { uploadPhotoApi } from "../../Services/UserDataService";
+import UserPosts from "../UserPosts/UserPosts";
 export default function Profile() {
   const [showPassword, setShowPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
@@ -254,6 +255,9 @@ export default function Profile() {
           </div>
         </div>
       </div>
+
+<UserPosts userId={userData._id} />
+
     </div>
   );
 }

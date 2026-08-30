@@ -13,8 +13,10 @@ import AuthLayout from "./Components/Layout/AuthLayout";
 import PostDetails from "./pages/postDetails";
 import Profile from "./Components/Profile/Profile";
 import { UserDataContextprovider } from "./context/UserDataContext";
-
+import { QueryClient,QueryClientProvider} from '@tanstack/react-query'
 function App() {
+let query=new QueryClient()
+
   let routes = createBrowserRouter([
     {
       path: "",
@@ -58,7 +60,9 @@ function App() {
       <UserContextProvider>
        <UserDataContextprovider>
         <HeroUIProvider>
-          <RouterProvider router={routes} />
+         <QueryClientProvider client={query}>
+           <RouterProvider router={routes} />
+          </QueryClientProvider>
         </HeroUIProvider>
        </UserDataContextprovider>
       </UserContextProvider>
