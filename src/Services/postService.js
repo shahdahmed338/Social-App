@@ -17,3 +17,23 @@ export async function createPostApi(formData) {
     console.log(err);
   }
 }
+
+
+export async function updatePostApi(formData,postId) {
+  try {
+    const res = await axios.put(
+      `https://route-posts.routemisr.com/posts/${postId}`,
+      formData,
+      {
+          headers: {
+          token: localStorage.getItem("usertoken"),
+        },
+      },
+    );
+  console.log(res.data);
+  
+    return res.data;
+  } catch (err) {
+    console.log(err);
+  }
+}

@@ -3,9 +3,9 @@ import SideBar from "../Components/SideBar";
 import PostCard from "../Components/PostCard";
 import axios from "axios";
 import LoadingCard from "../Components/LoadingCard";
-
 import CreatPost from "../Components/CreatPost/CreatPost";
 import { Card } from "@heroui/react";
+import {Pagination} from "@heroui/react";
 export default function FeedPage() {
   let [posts, setPosts] = useState([]);
   function getAllPosts() {
@@ -14,6 +14,9 @@ export default function FeedPage() {
         headers: {
           token: localStorage.getItem("usertoken"),
         },
+        params:{
+          limit:5,
+        }
       })
       .then((res) => {
         setPosts(res.data.data.posts);
@@ -39,9 +42,10 @@ export default function FeedPage() {
                 <LoadingCard />
               ) : (
                 posts.map((post) => (
-                  <PostCard callBack={getAllPosts} key={post.id} post={post} />
+                  <PostCard posts={posts} callBack={getAllPosts} key={post.id} post={post} />
                 ))
               )}
+              <Pagination className="mx-auto w-fit" initialPage={1} total={10} />
             </div>
           </div>
         </div>

@@ -16,18 +16,24 @@ import {
 import userImg from "../../assets/woman.png";
 import { IoMdPhotos } from "react-icons/io";
 import { useContext, useRef, useState } from "react";
-import { createPostApi } from "../../Services/postService";
+import { createPostApi, updatePostApi } from "../../Services/postService";
 import { userDataContext } from "../../context/UserDataContext";
-export default function CreatPostModal({ isOpen, onOpenChange, callBack }) {
+export default function CreatPostModal({
+  isOpen,
+  onOpenChange,
+  callBack,
+  post,
+}) {
   const [isLoading, setisLoading] = useState(false);
-  const [selectedImg, setSelectedImg] = useState("");
+  const [selectedImg, setSelectedImg] = useState(post?.image || "");
+   const [updatedImg, setupdatedImg] = useState( "");
   const fileInput = useRef();
   const userTextArea = useRef();
   const { userData, setuserData } = useContext(userDataContext);
   function chooseFile() {
     const file = fileInput.current.files[0];
-    console.log(file);
-    setSelectedImg(file);
+    setSelectedImg( URL.createObjectURL(file));
+    setupdatedImg(file);
   }
   function openFile() {
     fileInput.current.click();
@@ -39,13 +45,15 @@ export default function CreatPostModal({ isOpen, onOpenChange, callBack }) {
     if (userTextArea.current.value) {
       formData.append("body", userTextArea.current.value);
     }
-    if (selectedImg) {
-      formData.append("image", selectedImg);
+    if (updatedImg) {
+      formData.append("image", updatedImg);
     }
-    const res = await createPostApi(formData);
-    if (res.message) {
-      await callBack();
+    if (post) {
+      const {data} = await updatePostApi(formData,post._id);
+    } else {
+      const res = await createPostApi(formData);
     }
+    await callBack();
     setisLoading(false);
   }
 
@@ -81,12 +89,18 @@ export default function CreatPostModal({ isOpen, onOpenChange, callBack }) {
                   </div>
                 </div>
                 <Textarea
+                  defaultValue={post?.body}
                   ref={userTextArea}
                   minRows={selectedImg ? "" : "8"}
                   placeholder={`what's in Your Mind, ${userData.name}?`}
                 />
                 {selectedImg && (
-                  <img src={URL.createObjectURL(selectedImg)} alt="" />
+                  <img
+                    src={
+                    selectedImg
+                    }
+                    alt=""
+                  />
                 )}
               </ModalBody>
               <Divider />

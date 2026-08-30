@@ -1,15 +1,26 @@
-import { Button, Dropdown, DropdownItem, DropdownMenu, DropdownTrigger, Input } from "@heroui/react";
+import {
+  Button,
+  Divider,
+  Dropdown,
+  DropdownItem,
+  DropdownMenu,
+  DropdownTrigger,
+  Input,
+  useDisclosure,
+} from "@heroui/react";
 import React, { useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import { createCommentApi } from "../Services/CommentService";
 import { RiSendPlaneFill } from "react-icons/ri";
 import { userDataContext } from "../context/UserDataContext";
+import img from "../assets/woman.png";
+import CreatPostModal from "./CreatPostModal/CreatPostModal";
 
-export default function PostCard({ post, callBack }) {
+export default function PostCard({ post, callBack, posts }) {
   let [commentContent, setCommentContent] = useState("");
   let [loading, setLoading] = useState(false);
   let { userData, setuserData } = useContext(userDataContext);
-
+  const { isOpen, onOpen, onOpenChange } = useDisclosure();
   async function createComment(e) {
     setLoading(true);
     e.preventDefault();
@@ -63,7 +74,7 @@ export default function PostCard({ post, callBack }) {
                 </svg>
               </DropdownTrigger>
               <DropdownMenu aria-label="Profile Actions" variant="flat">
-                <DropdownItem key="edit">Edit </DropdownItem>
+                <DropdownItem key="edit" onPress={onOpen}>Edit </DropdownItem>
                 <DropdownItem key="delete" color="danger">
                   Delete
                 </DropdownItem>
@@ -176,7 +187,10 @@ export default function PostCard({ post, callBack }) {
             >
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
             </svg>
-            <span className="font-semibold text-lg text-gray-600">Comment</span>
+            <span className="font-semibold text-lg text-gray-600">
+              {" "}
+              <Link to={`/postDetails/${post.id}`}>Comment </Link>
+            </span>
           </button>
           <button className="flex flex-row justify-center items-center w-full space-x-3">
             <svg
@@ -200,6 +214,12 @@ export default function PostCard({ post, callBack }) {
           </button>
         </div>
       </div>
+      <CreatPostModal
+      post={post}
+        callBack={callBack}
+        isOpen={isOpen}
+        onOpenChange={onOpenChange}
+      />
     </div>
   );
 }
