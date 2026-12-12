@@ -1,15 +1,16 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import SideBar from "../Components/SideBar";
 import PostCard from "../Components/PostCard";
 import axios from "axios";
 import LoadingCard from "../Components/LoadingCard";
 import CreatPost from "../Components/CreatPost/CreatPost";
-import { Card } from "@heroui/react";
 import {Pagination} from "@heroui/react";
 export default function FeedPage() {
   let [posts, setPosts] = useState([]);
-  function getAllPosts() {
-    axios
+  let [isLoading, setIsLoading] = useState(true);
+  async function getAllPosts() {
+    setIsLoading(true);
+    await axios
       .get("https://route-posts.routemisr.com/posts", {
         headers: {
           token: localStorage.getItem("usertoken"),
@@ -19,8 +20,10 @@ export default function FeedPage() {
         setPosts(res.data.data.posts);
       })
       .catch((err) => {
-        console.log(err);
-      });
+        console.error(err);
+        setPosts([]);
+      })
+      .finally(() => setIsLoading(false));
   }
   useEffect(() => {
     getAllPosts();
@@ -35,11 +38,13 @@ export default function FeedPage() {
             </div>
             <div className="col-span-3 bg-gray-100">
              <CreatPost callBack={getAllPosts}/>
-              {posts.length === 0 ? (
+              {isLoading ? (
                 <LoadingCard />
+              ) : posts.length === 0 ? (
+                <p className="mx-auto my-6 w-fit text-gray-500">No posts available</p>
               ) : (
                 posts.map((post) => (
-                  <PostCard posts={posts} callBack={getAllPosts} key={post.id} post={post} />
+                  <PostCard callBack={getAllPosts} key={post.id} post={post} />
                 ))
               )}
               <Pagination className="mx-auto w-fit" initialPage={1} total={10} />

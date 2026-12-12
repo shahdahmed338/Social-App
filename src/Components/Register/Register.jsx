@@ -1,5 +1,4 @@
-import React, { useState } from "react";
-import style from "./Register.module.css";
+import { useState } from "react";
 import { Button, Input, Select, SelectItem } from "@heroui/react";
 import { useForm } from "react-hook-form";
 import {z} from "zod"
@@ -59,8 +58,7 @@ return object.password == object.rePassword
           setisLoadingFlag(false)
          }
     }).catch((err)=>{
-       console.log(err.response.data.message)
-       setUserState(err.response.data.message)
+       setUserState(err.response?.data?.message || "Registration failed. Please try again.")
        setisLoadingFlag(false)
     })
 

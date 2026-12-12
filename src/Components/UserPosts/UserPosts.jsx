@@ -1,13 +1,3 @@
-import {
-  Button,
-  Divider,
-  Dropdown,
-  DropdownItem,
-  DropdownMenu,
-  DropdownTrigger,
-  Input,
-  useDisclosure,
-} from "@heroui/react";
 import { useQuery } from "@tanstack/react-query";
 import { userPostsApi } from "../../Services/UserDataService";
 import { Link } from "react-router-dom";

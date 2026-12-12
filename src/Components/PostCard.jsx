@@ -8,19 +8,18 @@ import {
   Input,
   useDisclosure,
 } from "@heroui/react";
-import React, { useContext, useState } from "react";
+import { useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import { createCommentApi } from "../Services/CommentService";
 import { RiSendPlaneFill } from "react-icons/ri";
 import { userDataContext } from "../context/UserDataContext";
-import img from "../assets/woman.png";
 import CreatPostModal from "./CreatPostModal/CreatPostModal";
-import { likePostsApi } from "../Services/postService";
+import { deletePostApi, likePostsApi } from "../Services/postService";
 
-export default function PostCard({ post, callBack, posts }) {
+export default function PostCard({ post, callBack }) {
   let [commentContent, setCommentContent] = useState("");
   let [loading, setLoading] = useState(false);
-  let { userData, setuserData } = useContext(userDataContext);
+  let { userData } = useContext(userDataContext);
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [ likesCount, setlikesCount] = useState(post. likesCount)
   const [liked, setLiked] = useState({});
@@ -28,7 +27,7 @@ export default function PostCard({ post, callBack, posts }) {
     setLoading(true);
     e.preventDefault();
     const response = await createCommentApi(commentContent, post.id);
-    if (response.message) {
+    if (response?.message) {
       await callBack();
       setCommentContent("");
     }
@@ -36,14 +35,19 @@ export default function PostCard({ post, callBack, posts }) {
   }
   async function likePost(postId){
     const response= await likePostsApi(postId);
-  if( response.message=="success"){
+    if (response?.message === "success") {
         setLiked((prev) => ({
       ...prev,
       [postId]: true,
     }));
-    setlikesCount(((prev) => prev + 1))
+      setlikesCount((prev) => prev + 1);
+    }
   }
-    
+  async function deletePost(postId) {
+    const response = await deletePostApi(postId);
+    if (response?.message === "success") {
+      await callBack();
+    }
   }
   return (
     <div>
@@ -88,7 +92,7 @@ export default function PostCard({ post, callBack, posts }) {
               </DropdownTrigger>
               <DropdownMenu aria-label="Profile Actions" variant="flat">
                 <DropdownItem key="edit" onPress={onOpen}>Edit </DropdownItem>
-                <DropdownItem key="delete" color="danger">
+                <DropdownItem key="delete" color="danger" onPress={() => deletePost(post._id)}>
                   Delete
                 </DropdownItem>
               </DropdownMenu>

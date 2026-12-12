@@ -1,5 +1,4 @@
-import React, { useState } from "react";
-import style from "./Login.module.css";
+import { useState } from "react";
 import { Button, Input } from "@heroui/react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -11,7 +10,7 @@ import { UserContext } from "../../context/UserContext";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
-  let { userToken, setUserToken } = useContext(UserContext);
+  let { setUserToken } = useContext(UserContext);
   let navigate = useNavigate();
   let [userstate, setUserState] = useState("");
   let [isLoadingFlag, setisLoadingFlag] = useState(false);
@@ -39,18 +38,14 @@ export default function Login() {
       .post("https://route-posts.routemisr.com/users/signin", values)
       .then((res) => {
         if (res.data.success) {
-          console.log(res.data);
-          //programatical routing
-          navigate("/");
-          setisLoadingFlag(false);
-          // setUserToken(localStorage.setItem("usertoken", res.data.data.token));
-          localStorage.setItem("usertoken",  res.data.data.token);
+          localStorage.setItem("usertoken", res.data.data.token);
           setUserToken(res.data.data.token);
+          setisLoadingFlag(false);
+          navigate("/", { replace: true });
         }
       })
       .catch((err) => {
-        console.log(err);
-        setUserState(err.response.data.message);
+        setUserState(err.response?.data?.message || "Login failed. Please try again.");
         setisLoadingFlag(false);
       });
   }

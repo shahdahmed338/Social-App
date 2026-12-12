@@ -5,15 +5,9 @@ import {
   ModalBody,
   ModalFooter,
   Button,
-  useDisclosure,
-  Checkbox,
-  Input,
-  Link,
   Divider,
   Textarea,
 } from "@heroui/react";
-
-import userImg from "../../assets/woman.png";
 import { IoMdPhotos } from "react-icons/io";
 import { useContext, useRef, useState } from "react";
 import { createPostApi, updatePostApi } from "../../Services/postService";
@@ -29,9 +23,10 @@ export default function CreatPostModal({
    const [updatedImg, setupdatedImg] = useState( "");
   const fileInput = useRef();
   const userTextArea = useRef();
-  const { userData, setuserData } = useContext(userDataContext);
+  const { userData } = useContext(userDataContext);
   function chooseFile() {
     const file = fileInput.current.files[0];
+    if (!file) return;
     setSelectedImg( URL.createObjectURL(file));
     setupdatedImg(file);
   }
@@ -48,13 +43,16 @@ export default function CreatPostModal({
     if (updatedImg) {
       formData.append("image", updatedImg);
     }
-    if (post) {
-      const {data} = await updatePostApi(formData,post._id);
-    } else {
-      const res = await createPostApi(formData);
+    try {
+      if (post) {
+        await updatePostApi(formData, post._id);
+      } else {
+        await createPostApi(formData);
+      }
+      await callBack?.();
+    } finally {
+      setisLoading(false);
     }
-    await callBack();
-    setisLoading(false);
   }
 
   return (
@@ -80,7 +78,7 @@ export default function CreatPostModal({
                 <div className="w-full h-16 flex items-center ">
                   <img
                     className=" rounded-full w-10 h-10 mr-3"
-                    src={userData.photo}
+                    src={userData?.photo}
                     alt="User"
                   />
                   <div className="flex flex-col">

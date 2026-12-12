@@ -1,21 +1,21 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams,Link } from "react-router-dom";
 import { getSinglePostApi } from "../Services/PostDetails";
 import LoadingCard from "../Components/LoadingCard";
 import PostComment from "../Components/PostComment/PostComment";
 
-export default function postDetails() {
+export default function PostDetails() {
   let { id } = useParams();
   let [post, setPost] = useState(null);
-  async function getSinglePost() {
-   const response =await getSinglePostApi(id);
-   if(response.message=="success"){
-    setPost(response.data.post)
-   }
-  }
   useEffect(() => {
+    async function getSinglePost() {
+      const response = await getSinglePostApi(id);
+      if (response?.message === "success") {
+        setPost(response.data.post);
+      }
+    }
     getSinglePost();
-  }, []);
+  }, [id]);
   return (
     <div>
  { post? <div className="bg-white w-4/6 mx-auto rounded-md shadow-md h-auto py-3 px-3 my-5">
@@ -87,10 +87,10 @@ export default function postDetails() {
           </div>
           <div className="w-full flex justify-between">
             <p className="ml-3 text-gray-500">
-              {post.likesCount == 0 ? "8" : post.likesCount}
+              {post.likesCount ?? 0}
             </p>
             <p className="ml-3 text-gray-500">
-             <Link to={`/postDetails/${post.id}`}> {post.commentsCount == 0 ? "29" : post.commentsCount} comment</Link>
+             <Link to={`/postDetails/${post.id}`}> {post.commentsCount ?? 0} comment</Link>
             </p>
           </div>
         </div>

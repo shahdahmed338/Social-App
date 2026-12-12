@@ -16,7 +16,6 @@
     "@tailwindcss/vite": "^4.3.3",
     "@tanstack/react-query": "^5.102.8",
     "axios": "^1.18.1",
-    "axois": "^0.0.1-security",
     "framer-motion": "^12.42.2",
     "generate-react-cli": "^9.1.0",
     "react": "^19.1.0",

@@ -52,3 +52,20 @@ export async function likePostsApi(postId) {
     console.log(err);
   }
 }
+
+export async function deletePostApi(postId) {
+  try {
+    const res = await axios.delete(
+      `https://route-posts.routemisr.com/posts/${postId}`,
+      {
+        headers: {
+          token: localStorage.getItem("usertoken"),
+        },
+      },
+    );
+    return res.data;
+  } catch (err) {
+    console.error(err);
+    return null;
+  }
+}

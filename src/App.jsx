@@ -1,11 +1,10 @@
-import { useState } from "react";
 import "./App.css";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import Layout from "./components/Layout/Layout";
-import Home from "./components/Home/Home";
-import Login from "./components/Login/Login";
-import Register from "./components/Register/Register";
-import NotFound from "./components/NotFound/NotFound";
+import Layout from "./Components/Layout/Layout";
+import Home from "./Components/Home/Home";
+import Login from "./Components/Login/Login";
+import Register from "./Components/Register/Register";
+import NotFound from "./Components/NotFound/NotFound";
 import { HeroUIProvider } from "@heroui/react";
 import { UserContextProvider } from "./context/UserContext";
 import ProtectedRoute from "./Components/ProtectedRoute/ProtectedRoute";
@@ -15,7 +14,7 @@ import Profile from "./Components/Profile/Profile";
 import { UserDataContextprovider } from "./context/UserDataContext";
 import { QueryClient,QueryClientProvider} from '@tanstack/react-query'
 function App() {
-let query=new QueryClient()
+const query = new QueryClient();
 
   let routes = createBrowserRouter([
     {
@@ -40,7 +39,9 @@ let query=new QueryClient()
         },{
           path: "postDetails/:id",
           element: (  
-              <PostDetails/>
+            <ProtectedRoute>
+              <PostDetails />
+            </ProtectedRoute>
           ),
         },
         { path: "*", element: <NotFound /> },

@@ -1,6 +1,4 @@
-import React from "react";
-import style from "./Navbar.module.css";
-import { Link, Links, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Navbar as NavbarUi,
   NavbarBrand,
@@ -20,13 +18,12 @@ import logo from "../../assets/logo.jpeg";
 import { IoIosSearch } from "react-icons/io";
 import { FaBell } from "react-icons/fa";
 import { FaMessage } from "react-icons/fa6";
-import userImg from "../../assets/woman.png";
 import { userDataContext } from "../../context/UserDataContext";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 export default function Navbar() {
   let { userToken, setUserToken } = useContext(UserContext);
-  let {userData, setuserData}=useContext(userDataContext);
+  let {userData}=useContext(userDataContext);
   let navigate = useNavigate();
   function signOut() {
     localStorage.removeItem("usertoken");
@@ -41,14 +38,12 @@ export default function Navbar() {
     })
   }
   
-let {data,error}= useQuery(
+let {data}= useQuery(
   {
     queryKey:["notification"],
     queryFn:getNotifications
   }
 )
- console.log( data?.data.data);
-
   
   return (
     <div>
@@ -75,7 +70,7 @@ let {data,error}= useQuery(
       </NavbarBrand>
         <NavbarContent as="div" justify="end">
                  <NavbarBrand className="rounded-full bg-gray-100 p-2 grow-0 text-2xl">
-                   <Badge color="danger" content={ data?.data.data.unreadCount}>
+                   <Badge color="danger" content={data?.data?.data?.unreadCount}>
               <FaBell />
               </Badge>
             </NavbarBrand>
@@ -95,13 +90,13 @@ let {data,error}= useQuery(
                   color="primary"
                   name="Jason Hughes"
                   size="sm"
-                  src={userData.photo}
+                  src={userData?.photo}
                 />
               </DropdownTrigger>
               <DropdownMenu aria-label="Profile Actions" variant="flat">
                 <DropdownItem key="signin" className="h-14 gap-2">
                   <p className="font-semibold">Signed in as</p>
-                  <p className="font-semibold">{userData.email}</p>
+                  <p className="font-semibold">{userData?.email}</p>
                 </DropdownItem>
                 <DropdownItem onClick={() => navigate("/profile")} key="profile">Profile </DropdownItem>
                 <DropdownItem key="signout" onClick={signOut} color="danger" >

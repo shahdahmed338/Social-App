@@ -8,7 +8,6 @@ import {
   FaVenusMars,
   FaEyeSlash,
 } from "react-icons/fa";
-import userimg from "../../assets/woman.png";
 import { Input } from "@heroui/react";
 import { useContext, useRef, useState } from "react";
 import { MdOutlineMail } from "react-icons/md";
@@ -19,13 +18,11 @@ import UserPosts from "../UserPosts/UserPosts";
 export default function Profile() {
   const [showPassword, setShowPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
-  const { userData, setuserData } = useContext(userDataContext);
+  const { userData } = useContext(userDataContext);
   const fileInputRef = useRef();
-  const [selectedImg, setselectedImg] = useState("")
  async function handelSelectedImg(e){
     const file=e.target.files[0];
    if (!file) return;
-      setselectedImg(file)
       const formData = new FormData();
 
   formData.append("photo", file);

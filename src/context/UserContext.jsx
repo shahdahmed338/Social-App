@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { createContext } from "react";
+/* eslint-disable react-refresh/only-export-components */
 
 export let UserContext = createContext();
 

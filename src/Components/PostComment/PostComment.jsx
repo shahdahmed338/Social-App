@@ -1,20 +1,21 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { getPostComments } from "../../Services/PostDetails";
 
 export default function PostComment() {
   let { id } = useParams();
   let [comments, setComments] = useState([]);
-  async function getComments() {
-    const response = await getPostComments(id);
-    if (response.message == "success") {
-      setComments(response.data.comments);
-      console.log(response.data.comments);
-    }
-  }
   useEffect(() => {
-   getComments();
-  }, []);
+    async function getComments() {
+      const response = await getPostComments(id);
+      if (response?.message === "success") {
+        setComments(response.data.comments);
+      } else {
+        setComments([]);
+      }
+    }
+    getComments();
+  }, [id]);
 
   return (
     <div>

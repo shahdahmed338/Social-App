@@ -70,7 +70,7 @@ const myGroups=[
     <>
 <div className=" p-4 rounded-lg  ">
 <div className="flex flex-col gap-1">
- {menuOptions.map((option, index) => (
+ {menuOptions.map((option) => (
   <NavLink key={option.label} to={option.path} className={({ isActive }) => `flex items-center gap-2 p-2 rounded-lg ${isActive ? option.bgColor : 'hover:bg-gray-200'}`}>
 <div className="`${option.bgColor} p-2 rounded-full `">
     {option.icon}
